@@ -1,31 +1,29 @@
 {
-    "name": "WPILib 2027",
-    "image": "ghcr.io/npmanos/devcontainer-wpilib:2027.0.0-alpha-7",
-    "customizations": {
-        "vscode": {
-            "settings": {
-                "java.home": "/home/vscode/.local/share/wpilib/.current/jdk",
-                "java.import.gradle.java.home": "/home/vscode/.local/share/wpilib/.current/jdk",
-                "java.configuration.runtimes": [
-                    {
-                        "name": "JavaSE-25",
-                        "path": "/home/vscode/.local/share/wpilib/.current/jdk",
-                        "default": true
-                    }
-                ],
-                "terminal.integrated.env.linux": {
-                    "JAVA_HOME": "/home/vscode/.local/share/wpilib/.current/jdk"
-                }
-            },
-            "extensions": [
-                "vscjava.vscode-java-pack",
-                "ms-vscode.cpptools-extension-pack"
-            ]
+  "name": "WPILib 2027 (Java)",
+  "image": "ghcr.io/npmanos/devcontainer-wpilib:2027.0.0-alpha-7-java",
+  "remoteUser": "vscode",
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "java.home": "/home/vscode/.local/share/wpilib/.current/jdk",
+        "java.import.gradle.java.home": "/home/vscode/.local/share/wpilib/.current/jdk",
+        "java.configuration.runtimes": [
+          {
+            "name": "JavaSE-25",
+            "path": "/home/vscode/.local/share/wpilib/.current/jdk",
+            "default": true
+          }
+        ],
+        "terminal.integrated.env.linux": {
+          "JAVA_HOME": "/home/vscode/.local/share/wpilib/.current/jdk"
         }
-    },
-    "postCreateCommand": "code --install-extension /home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-*.vsix",
-    "remoteUser": "vscode",
-    "features": {
-        "ghcr.io/stuartleeks/dev-container-features/shell-history:0": {}
+      },
+      "extensions": ["vscjava.vscode-java-pack"]
     }
+  },
+  "postCreateCommand": "code --install-extension /home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-*.vsix",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  }
 }
