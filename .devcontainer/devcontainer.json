@@ -27,6 +27,11 @@
   },
   "postAttachCommand": "code --install-extension /home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-7.vsix || true",
   "features": {
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
-  }
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+"portsAttributes": {
+  "6080": { "label": "Desktop (noVNC)", "onAutoForward": "silent" }
+}
 }
