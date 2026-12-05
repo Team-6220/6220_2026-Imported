@@ -1,15 +1,27 @@
 {
-  "name": "Hoss FRC",
-  "image": "wpilib/systemcore-cross-debian:trixie",
+  "name": "FRC 2027 (WPILib / SystemCore)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "installGradle": false
+    },
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "postCreateCommand": "chmod +x gradlew && ./gradlew build --refresh-dependencies",
   "customizations": {
     "vscode": {
       "extensions": [
         "vscjava.vscode-java-pack",
         "wpilibsuite.vscode-wpilib",
-        "anthropic.claude-code"
-      ]
+        "redhat.vscode-xml",
+        "github.vscode-github-actions"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.jdt.ls.java.home": "/usr/local/sdkman/candidates/java/current"
+      }
     }
-  },
-  "forwardPorts": [5800, 5801],
-  "postCreateCommand": "./gradlew --version"
+  }
 }
