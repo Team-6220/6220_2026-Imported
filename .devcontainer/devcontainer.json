@@ -1,6 +1,6 @@
 {
   "name": "Hoss FRC",
-  "image": "wpilib/roborio-cross-ubuntu:latest",
+  "image": "wpilib/debian-base",
   "customizations": {
     "vscode": {
       "extensions": [
