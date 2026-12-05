@@ -1,27 +1,31 @@
 {
-  "name": "FRC 2027 (WPILib / SystemCore)",
-  "image": "npmanos/devcontainer_wpilib",
-  "features": {
-    "ghcr.io/devcontainers/features/java:1": {
-      "version": "25",
-      "installGradle": false
+    "name": "WPILib 2027",
+    "image": "ghcr.io/npmanos/devcontainer-wpilib:2027.0.0-alpha-7",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "java.home": "/home/vscode/.local/share/wpilib/.current/jdk",
+                "java.import.gradle.java.home": "/home/vscode/.local/share/wpilib/.current/jdk",
+                "java.configuration.runtimes": [
+                    {
+                        "name": "JavaSE-25",
+                        "path": "/home/vscode/.local/share/wpilib/.current/jdk",
+                        "default": true
+                    }
+                ],
+                "terminal.integrated.env.linux": {
+                    "JAVA_HOME": "/home/vscode/.local/share/wpilib/.current/jdk"
+                }
+            },
+            "extensions": [
+                "vscjava.vscode-java-pack",
+                "ms-vscode.cpptools-extension-pack"
+            ]
+        }
     },
-    "ghcr.io/devcontainers/features/git:1": {}
-  },
-  "hostRequirements": { "cpus": 4, "memory": "8gb" },
-  "postCreateCommand": "chmod +x gradlew && ./gradlew build --refresh-dependencies",
-  "customizations": {
-    "vscode": {
-      "extensions": [
-        "vscjava.vscode-java-pack",
-        "wpilibsuite.vscode-wpilib",
-        "redhat.vscode-xml",
-        "github.vscode-github-actions"
-      ],
-      "settings": {
-        "java.configuration.updateBuildConfiguration": "automatic",
-        "java.jdt.ls.java.home": "/usr/local/sdkman/candidates/java/current"
-      }
+    "postCreateCommand": "code --install-extension /home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-*.vsix",
+    "remoteUser": "vscode",
+    "features": {
+        "ghcr.io/stuartleeks/dev-container-features/shell-history:0": {}
     }
-  }
 }
