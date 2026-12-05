@@ -1,6 +1,6 @@
 {
   "name": "FRC 2027 (WPILib / SystemCore)",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "image": "npmanos/devcontainer_wpilib",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "25",
