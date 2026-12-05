@@ -1,6 +1,15 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
-  }
+  "name": "Hoss FRC",
+  "image": "wpilib/roborio-cross-ubuntu:latest",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "wpilibsuite.vscode-wpilib",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "forwardPorts": [5800, 5801],
+  "postCreateCommand": "./gradlew --version"
 }
