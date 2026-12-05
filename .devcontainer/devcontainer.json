@@ -1,6 +1,6 @@
 {
   "name": "Hoss FRC",
-  "image": "wpilib/debian-base",
+  "image": "wpilib/systemcore-cross-debian:trixie",
   "customizations": {
     "vscode": {
       "extensions": [
