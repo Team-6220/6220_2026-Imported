@@ -19,10 +19,13 @@
           "JAVA_HOME": "/home/vscode/.local/share/wpilib/.current/jdk"
         }
       },
-      "extensions": ["vscjava.vscode-java-pack"]
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "/home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-7.vsix"
+      ]
     }
   },
-  "postCreateCommand": "code --install-extension /home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-*.vsix",
+  "postAttachCommand": "code --install-extension /home/vscode/.local/share/wpilib/.current/vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-7.vsix || true",
   "features": {
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   }
